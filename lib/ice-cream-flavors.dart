@@ -9,6 +9,7 @@ class FlavorScreen extends StatefulWidget {
   State<FlavorScreen> createState() => _FlavorScreenState();
 }
 
+
 class _FlavorScreenState extends State<FlavorScreen> {
   late Future<MenuData> _flavorData;
 

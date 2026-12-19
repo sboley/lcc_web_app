@@ -28,6 +28,7 @@ class MenuScreen extends StatelessWidget {
                 child: Image.asset(imagePath),
               ),
             ),
+
             // Close button
             Positioned(
               top: 40,
