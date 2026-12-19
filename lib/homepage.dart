@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'admin_screen.dart';
 import 'ice-cream-flavors.dart';
 import 'menu.dart';
+import 'seasonal_notice.dart';
 import 'services/menu_api.dart';
 
 class HomePage extends StatefulWidget {
@@ -18,7 +19,9 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    _flavorData = MenuApi().getMenu();
+    if (!isSeasonallyClosed) {
+      _flavorData = MenuApi().getMenu();
+    }
   }
 
   void _launchFlavors(BuildContext context) {
@@ -140,8 +143,10 @@ class _HomePageState extends State<HomePage> {
             alignment: Alignment.topCenter,
             child: Column(
               children: [
-                // Hours card
-                _buildCard(
+                if (isSeasonallyClosed)
+                  _buildCard(width: 500, child: const SeasonalNotice())
+                else
+                  _buildCard(
                   width: 500, // max width
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

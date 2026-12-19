@@ -1,8 +1,12 @@
 # Lake City Creamery web app
 
-The Flutter website reads its public flavor and hours data from MongoDB through
-the API in `server/`. Admin flavor edits require a short-lived API token; the
-MongoDB URI and admin credentials belong only in server environment variables.
+The Flutter website is currently in seasonal closure mode: the homepage and
+flavors page show a closure notice instead of public hours and flavors. To
+restore the live menu, set `isSeasonallyClosed` to `false` in
+`lib/seasonal_notice.dart` and rebuild the website. The live menu data comes
+from MongoDB through the API in `server/`. Admin flavor edits require a
+short-lived API token; the MongoDB URI and admin credentials belong only in
+server environment variables.
 
 ## Deploy the API
 
@@ -21,8 +25,9 @@ MongoDB URI and admin credentials belong only in server environment variables.
    access configuration appropriate for your Railway plan.
 
 On its first start, the API inserts `server/seed-data.json` only if the menu
-document does not exist. This file is initialized with the current published
-hours and flavors. Later deploys do not overwrite admin changes. To initialize
+document does not exist. The seed currently has empty hours and flavors; the
+previous lists are retained separately in the file. Later deploys do not
+overwrite existing menu data. To initialize
 or check the seed manually, run `npm run seed` from `server/`.
 
 ## Deploy the Flutter website
@@ -46,5 +51,5 @@ from a local browser.
 
 Open the site's drawer and choose **Admin**. Sign in with the Railway admin
 credentials and edit the flavor list (one flavor or section heading per line).
-Hours are served from MongoDB and are currently read-only in the website.
+Hours are served from MongoDB and are read-only in the website when open.
 Admin sessions expire after two hours and are kept in memory by the browser.

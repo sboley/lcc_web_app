@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'seasonal_notice.dart';
 import 'services/menu_api.dart';
 
 class FlavorScreen extends StatefulWidget {
@@ -55,7 +56,9 @@ class _FlavorScreenState extends State<FlavorScreen> {
   @override
   void initState() {
     super.initState();
-    _refresh();
+    if (!isSeasonallyClosed) {
+      _refresh();
+    }
   }
 
   void _refresh() {
@@ -70,7 +73,7 @@ class _FlavorScreenState extends State<FlavorScreen> {
       appBar: AppBar(
         title: const Text('🍨 Lake City Creamery'),
         backgroundColor: Colors.pink[100],
-        actions: [
+        actions: isSeasonallyClosed ? null : [
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: 'Refresh',
@@ -78,7 +81,18 @@ class _FlavorScreenState extends State<FlavorScreen> {
           ),
         ],
       ),
-      body: FutureBuilder<MenuData>(
+      body: isSeasonallyClosed
+          ? SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: _buildCard(
+                  width: 500,
+                  child: const SeasonalNotice(),
+                ),
+              ),
+            )
+          : FutureBuilder<MenuData>(
         future: _flavorData,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
