@@ -177,13 +177,15 @@ class _HomePageState extends State<HomePage> {
                           List<String> hours;
                           if (snapshot.hasError || snapshot.data == null) {
                             hours = const [
-                              "Monday- 2-8pm",
-                              "Tuesday- 2-8pm",
-                              "Wednesday- 2-8pm",
-                              "Thursday- 2-8pm",
-                              "Friday- 12-9pm",
-                              "Saturday- 12-9pm",
-                              "Sunday- 12-8pm",
+                              "Closed for the Season",
+                              "Be back in Mid-March",
+                              // "Monday- 2-8pm",
+                              // "Tuesday- 2-8pm",
+                              // "Wednesday- 2-8pm",
+                              // "Thursday- 2-8pm",
+                              // "Friday- 12-9pm",
+                              // "Saturday- 12-9pm",
+                              // "Sunday- 12-8pm",
                             ];
                           } else {
                             hours = snapshot.data!.hours;
